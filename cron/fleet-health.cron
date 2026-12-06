@@ -1,0 +1,11 @@
+# Cron schedule for Linux Fleet Health & Log Diagnostics Automation
+# Replace /opt/linux-fleet-health with your installation path
+
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Run every 15 minutes in quiet JSON mode, appending timestamped alerts to cron.log
+*/15 * * * * /opt/linux-fleet-health/bin/fleet-health.sh --quiet --json >> /var/log/fleet-health/alerts.jsonl 2>&1
+
+# Run full human-readable diagnostic snapshot daily at 06:00 UTC
+0 6 * * * /opt/linux-fleet-health/bin/fleet-health.sh --no-color --output /var/log/fleet-health/daily-summary.log >/dev/null 2>&1
